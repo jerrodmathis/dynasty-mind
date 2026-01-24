@@ -21,6 +21,17 @@ import { User } from "@/lib/auth-client";
 import { useSuspenseQuery } from "@tanstack/react-query";
 import { sleeperUserQueryOptions } from "@/utils/sleeper";
 
+function getInitials(name: string): string {
+  const parts = name.trim().split(/\s+/);
+
+  if (parts.length === 0 || !parts[0]) return "";
+
+  const first = parts[0][0];
+  const last = parts.length > 1 ? parts[parts.length - 1][0] : "";
+
+  return (first + last).toUpperCase();
+}
+
 export function NavUser({ user }: { user: User }) {
   const logout = useServerFn(logoutFn);
 
@@ -43,6 +54,9 @@ export function NavUser({ user }: { user: User }) {
             >
               <Avatar className="h-8 w-8 rounded-lg">
                 <AvatarImage src={avatarUrl} alt={user.name} />
+                <AvatarFallback className="rounded-lg">
+                  {getInitials(user.name)}
+                </AvatarFallback>
               </Avatar>
               <div className="grid flex-1 text-left text-sm leading-tight">
                 <span className="truncate font-medium">{user.name}</span>
@@ -61,6 +75,9 @@ export function NavUser({ user }: { user: User }) {
               <div className="flex items-center gap-2 px-1 py-1.5 text-left text-sm">
                 <Avatar className="h-8 w-8 rounded-lg">
                   <AvatarImage src={avatarUrl} alt={user.name} />
+                  <AvatarFallback className="rounded-lg">
+                    {getInitials(user.name)}
+                  </AvatarFallback>
                 </Avatar>
                 <div className="grid flex-1 text-left text-sm leading-tight">
                   <span className="truncate font-medium">{user.name}</span>
