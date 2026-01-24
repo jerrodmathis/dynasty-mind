@@ -12,6 +12,7 @@ export const user = pgTable("user", {
     .defaultNow()
     .$onUpdate(() => /* @__PURE__ */ new Date())
     .notNull(),
+  sleeperUsername: text("sleeper_username"),
 });
 
 export const session = pgTable(
