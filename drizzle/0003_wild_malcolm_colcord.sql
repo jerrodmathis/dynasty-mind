@@ -1,0 +1,1 @@
+ALTER TABLE "user" ADD COLUMN "sleeper_user_id" text;

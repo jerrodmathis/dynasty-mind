@@ -14,6 +14,9 @@ export const auth = betterAuth({
       sleeperUsername: {
         type: "string",
       },
+      sleeperUserId: {
+        type: "string",
+      },
     },
   },
   session: {

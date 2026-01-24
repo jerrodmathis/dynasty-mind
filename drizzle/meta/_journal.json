@@ -22,6 +22,13 @@
       "when": 1769285388460,
       "tag": "0002_known_mercury",
       "breakpoints": true
+    },
+    {
+      "idx": 3,
+      "version": "7",
+      "when": 1769290127871,
+      "tag": "0003_wild_malcolm_colcord",
+      "breakpoints": true
     }
   ]
 }

@@ -22,6 +22,7 @@ import { useForm } from "@tanstack/react-form";
 import z from "zod";
 import { createServerFn } from "@tanstack/react-start";
 import { auth } from "@/lib/auth";
+import { fetchSleeperUser } from "@/utils/sleeper";
 
 const signupSchema = z
   .object({
@@ -55,12 +56,15 @@ export const signupFn = createServerFn({ method: "POST" })
   .inputValidator(signupSchema)
   .handler(async ({ data }) => {
     const { name, sleeperUsername, email, password } = data;
+    const sleeperUser = await fetchSleeperUser({ data: sleeperUsername });
+
     return await auth.api.signUpEmail({
       body: {
         name,
         email,
         password,
         sleeperUsername,
+        sleeperUserId: sleeperUser.user_id,
       },
     });
   });

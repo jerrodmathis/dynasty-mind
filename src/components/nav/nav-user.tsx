@@ -18,11 +18,19 @@ import {
 import { useServerFn } from "@tanstack/react-start";
 import { logoutFn } from "@/routes/logout";
 import { User } from "@/lib/auth-client";
+import { useSuspenseQuery } from "@tanstack/react-query";
+import { sleeperUserQueryOptions } from "@/utils/sleeper";
 
 export function NavUser({ user }: { user: User }) {
+  const logout = useServerFn(logoutFn);
+
   const { isMobile } = useSidebar();
 
-  const logout = useServerFn(logoutFn);
+  const { data: sleeperUser } = useSuspenseQuery(
+    sleeperUserQueryOptions(user.sleeperUserId),
+  );
+
+  const avatarUrl = `https://sleepercdn.com/avatars/${sleeperUser.avatar}`;
 
   return (
     <SidebarMenu>
@@ -34,12 +42,11 @@ export function NavUser({ user }: { user: User }) {
               className="data-[state=open]:bg-sidebar-accent data-[state=open]:text-sidebar-accent-foreground"
             >
               <Avatar className="h-8 w-8 rounded-lg">
-                <AvatarImage src={user.image ?? undefined} alt={user.name} />
-                <AvatarFallback className="rounded-lg">CN</AvatarFallback>
+                <AvatarImage src={avatarUrl} alt={user.name} />
               </Avatar>
               <div className="grid flex-1 text-left text-sm leading-tight">
                 <span className="truncate font-medium">{user.name}</span>
-                <span className="truncate text-xs">{user.sleeperUsername}</span>
+                <span className="truncate text-xs">{sleeperUser.username}</span>
               </div>
               <ChevronsUpDown className="ml-auto size-4" />
             </SidebarMenuButton>
@@ -53,13 +60,12 @@ export function NavUser({ user }: { user: User }) {
             <DropdownMenuLabel className="p-0 font-normal">
               <div className="flex items-center gap-2 px-1 py-1.5 text-left text-sm">
                 <Avatar className="h-8 w-8 rounded-lg">
-                  <AvatarImage src={user.image ?? undefined} alt={user.name} />
-                  <AvatarFallback className="rounded-lg">CN</AvatarFallback>
+                  <AvatarImage src={avatarUrl} alt={user.name} />
                 </Avatar>
                 <div className="grid flex-1 text-left text-sm leading-tight">
                   <span className="truncate font-medium">{user.name}</span>
                   <span className="truncate text-xs">
-                    {user.sleeperUsername}
+                    {sleeperUser.username}
                   </span>
                 </div>
               </div>
