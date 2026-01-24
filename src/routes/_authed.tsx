@@ -1,4 +1,3 @@
-import z from "zod";
 import { auth } from "@/lib/auth";
 import { createFileRoute, Outlet, redirect } from "@tanstack/react-router";
 import { createServerFn } from "@tanstack/react-start";
@@ -9,23 +8,6 @@ import {
   SidebarTrigger,
 } from "@/components/ui/sidebar";
 import { Sidenav } from "@/components/nav/sidenav";
-
-const loginSchema = z.object({
-  email: z.email(),
-  password: z.string(),
-});
-
-export const loginFn = createServerFn({ method: "POST" })
-  .inputValidator(loginSchema)
-  .handler(async ({ data }) => {
-    const { email, password } = data;
-    return await auth.api.signInEmail({
-      body: {
-        email,
-        password,
-      },
-    });
-  });
 
 export const getUserFn = createServerFn({ method: "GET" }).handler(async () => {
   const headers = getRequestHeaders();
