@@ -9,173 +9,159 @@
 // Additionally, you should also exclude this file from your linter and/or formatter to prevent it from being checked or modified.
 
 import { Route as rootRouteImport } from './routes/__root'
-import { Route as SignupRouteImport } from './routes/signup'
-import { Route as LogoutRouteImport } from './routes/logout'
-import { Route as LoginRouteImport } from './routes/login'
-import { Route as AuthedRouteImport } from './routes/_authed'
-import { Route as AuthedIndexRouteImport } from './routes/_authed/index'
-import { Route as AuthedLeaguesRouteImport } from './routes/_authed/leagues'
-import { Route as AuthedAccountRouteImport } from './routes/_authed/account'
+import { Route as authSignupRouteImport } from './routes/(auth)/signup'
+import { Route as authLogoutRouteImport } from './routes/(auth)/logout'
+import { Route as authLoginRouteImport } from './routes/(auth)/login'
+import { Route as appAuthedRouteImport } from './routes/(app)/_authed'
 import { Route as ApiAuthSplatRouteImport } from './routes/api/auth/$'
+import { Route as appAuthedNavRouteImport } from './routes/(app)/_authed/_nav'
+import { Route as appAuthedNavIndexRouteImport } from './routes/(app)/_authed/_nav/index'
+import { Route as appAuthedNavLeaguesRouteImport } from './routes/(app)/_authed/_nav/leagues'
+import { Route as appAuthedNavAccountRouteImport } from './routes/(app)/_authed/_nav/account'
 
-const SignupRoute = SignupRouteImport.update({
-  id: '/signup',
+const authSignupRoute = authSignupRouteImport.update({
+  id: '/(auth)/signup',
   path: '/signup',
   getParentRoute: () => rootRouteImport,
 } as any)
-const LogoutRoute = LogoutRouteImport.update({
-  id: '/logout',
+const authLogoutRoute = authLogoutRouteImport.update({
+  id: '/(auth)/logout',
   path: '/logout',
   getParentRoute: () => rootRouteImport,
 } as any)
-const LoginRoute = LoginRouteImport.update({
-  id: '/login',
+const authLoginRoute = authLoginRouteImport.update({
+  id: '/(auth)/login',
   path: '/login',
   getParentRoute: () => rootRouteImport,
 } as any)
-const AuthedRoute = AuthedRouteImport.update({
-  id: '/_authed',
+const appAuthedRoute = appAuthedRouteImport.update({
+  id: '/(app)/_authed',
   getParentRoute: () => rootRouteImport,
-} as any)
-const AuthedIndexRoute = AuthedIndexRouteImport.update({
-  id: '/',
-  path: '/',
-  getParentRoute: () => AuthedRoute,
-} as any)
-const AuthedLeaguesRoute = AuthedLeaguesRouteImport.update({
-  id: '/leagues',
-  path: '/leagues',
-  getParentRoute: () => AuthedRoute,
-} as any)
-const AuthedAccountRoute = AuthedAccountRouteImport.update({
-  id: '/account',
-  path: '/account',
-  getParentRoute: () => AuthedRoute,
 } as any)
 const ApiAuthSplatRoute = ApiAuthSplatRouteImport.update({
   id: '/api/auth/$',
   path: '/api/auth/$',
   getParentRoute: () => rootRouteImport,
 } as any)
+const appAuthedNavRoute = appAuthedNavRouteImport.update({
+  id: '/_nav',
+  getParentRoute: () => appAuthedRoute,
+} as any)
+const appAuthedNavIndexRoute = appAuthedNavIndexRouteImport.update({
+  id: '/',
+  path: '/',
+  getParentRoute: () => appAuthedNavRoute,
+} as any)
+const appAuthedNavLeaguesRoute = appAuthedNavLeaguesRouteImport.update({
+  id: '/leagues',
+  path: '/leagues',
+  getParentRoute: () => appAuthedNavRoute,
+} as any)
+const appAuthedNavAccountRoute = appAuthedNavAccountRouteImport.update({
+  id: '/account',
+  path: '/account',
+  getParentRoute: () => appAuthedNavRoute,
+} as any)
 
 export interface FileRoutesByFullPath {
-  '/': typeof AuthedIndexRoute
-  '/login': typeof LoginRoute
-  '/logout': typeof LogoutRoute
-  '/signup': typeof SignupRoute
-  '/account': typeof AuthedAccountRoute
-  '/leagues': typeof AuthedLeaguesRoute
+  '/login': typeof authLoginRoute
+  '/logout': typeof authLogoutRoute
+  '/signup': typeof authSignupRoute
   '/api/auth/$': typeof ApiAuthSplatRoute
+  '/account': typeof appAuthedNavAccountRoute
+  '/leagues': typeof appAuthedNavLeaguesRoute
+  '/': typeof appAuthedNavIndexRoute
 }
 export interface FileRoutesByTo {
-  '/login': typeof LoginRoute
-  '/logout': typeof LogoutRoute
-  '/signup': typeof SignupRoute
-  '/account': typeof AuthedAccountRoute
-  '/leagues': typeof AuthedLeaguesRoute
-  '/': typeof AuthedIndexRoute
+  '/login': typeof authLoginRoute
+  '/logout': typeof authLogoutRoute
+  '/signup': typeof authSignupRoute
   '/api/auth/$': typeof ApiAuthSplatRoute
+  '/account': typeof appAuthedNavAccountRoute
+  '/leagues': typeof appAuthedNavLeaguesRoute
+  '/': typeof appAuthedNavIndexRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
-  '/_authed': typeof AuthedRouteWithChildren
-  '/login': typeof LoginRoute
-  '/logout': typeof LogoutRoute
-  '/signup': typeof SignupRoute
-  '/_authed/account': typeof AuthedAccountRoute
-  '/_authed/leagues': typeof AuthedLeaguesRoute
-  '/_authed/': typeof AuthedIndexRoute
+  '/(app)/_authed': typeof appAuthedRouteWithChildren
+  '/(auth)/login': typeof authLoginRoute
+  '/(auth)/logout': typeof authLogoutRoute
+  '/(auth)/signup': typeof authSignupRoute
+  '/(app)/_authed/_nav': typeof appAuthedNavRouteWithChildren
   '/api/auth/$': typeof ApiAuthSplatRoute
+  '/(app)/_authed/_nav/account': typeof appAuthedNavAccountRoute
+  '/(app)/_authed/_nav/leagues': typeof appAuthedNavLeaguesRoute
+  '/(app)/_authed/_nav/': typeof appAuthedNavIndexRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
   fullPaths:
-    | '/'
     | '/login'
     | '/logout'
     | '/signup'
+    | '/api/auth/$'
     | '/account'
     | '/leagues'
-    | '/api/auth/$'
+    | '/'
   fileRoutesByTo: FileRoutesByTo
   to:
     | '/login'
     | '/logout'
     | '/signup'
+    | '/api/auth/$'
     | '/account'
     | '/leagues'
     | '/'
-    | '/api/auth/$'
   id:
     | '__root__'
-    | '/_authed'
-    | '/login'
-    | '/logout'
-    | '/signup'
-    | '/_authed/account'
-    | '/_authed/leagues'
-    | '/_authed/'
+    | '/(app)/_authed'
+    | '/(auth)/login'
+    | '/(auth)/logout'
+    | '/(auth)/signup'
+    | '/(app)/_authed/_nav'
     | '/api/auth/$'
+    | '/(app)/_authed/_nav/account'
+    | '/(app)/_authed/_nav/leagues'
+    | '/(app)/_authed/_nav/'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
-  AuthedRoute: typeof AuthedRouteWithChildren
-  LoginRoute: typeof LoginRoute
-  LogoutRoute: typeof LogoutRoute
-  SignupRoute: typeof SignupRoute
+  appAuthedRoute: typeof appAuthedRouteWithChildren
+  authLoginRoute: typeof authLoginRoute
+  authLogoutRoute: typeof authLogoutRoute
+  authSignupRoute: typeof authSignupRoute
   ApiAuthSplatRoute: typeof ApiAuthSplatRoute
 }
 
 declare module '@tanstack/react-router' {
   interface FileRoutesByPath {
-    '/signup': {
-      id: '/signup'
+    '/(auth)/signup': {
+      id: '/(auth)/signup'
       path: '/signup'
       fullPath: '/signup'
-      preLoaderRoute: typeof SignupRouteImport
+      preLoaderRoute: typeof authSignupRouteImport
       parentRoute: typeof rootRouteImport
     }
-    '/logout': {
-      id: '/logout'
+    '/(auth)/logout': {
+      id: '/(auth)/logout'
       path: '/logout'
       fullPath: '/logout'
-      preLoaderRoute: typeof LogoutRouteImport
+      preLoaderRoute: typeof authLogoutRouteImport
       parentRoute: typeof rootRouteImport
     }
-    '/login': {
-      id: '/login'
+    '/(auth)/login': {
+      id: '/(auth)/login'
       path: '/login'
       fullPath: '/login'
-      preLoaderRoute: typeof LoginRouteImport
+      preLoaderRoute: typeof authLoginRouteImport
       parentRoute: typeof rootRouteImport
     }
-    '/_authed': {
-      id: '/_authed'
+    '/(app)/_authed': {
+      id: '/(app)/_authed'
       path: ''
-      fullPath: '/'
-      preLoaderRoute: typeof AuthedRouteImport
+      fullPath: ''
+      preLoaderRoute: typeof appAuthedRouteImport
       parentRoute: typeof rootRouteImport
-    }
-    '/_authed/': {
-      id: '/_authed/'
-      path: '/'
-      fullPath: '/'
-      preLoaderRoute: typeof AuthedIndexRouteImport
-      parentRoute: typeof AuthedRoute
-    }
-    '/_authed/leagues': {
-      id: '/_authed/leagues'
-      path: '/leagues'
-      fullPath: '/leagues'
-      preLoaderRoute: typeof AuthedLeaguesRouteImport
-      parentRoute: typeof AuthedRoute
-    }
-    '/_authed/account': {
-      id: '/_authed/account'
-      path: '/account'
-      fullPath: '/account'
-      preLoaderRoute: typeof AuthedAccountRouteImport
-      parentRoute: typeof AuthedRoute
     }
     '/api/auth/$': {
       id: '/api/auth/$'
@@ -184,29 +170,70 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof ApiAuthSplatRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/(app)/_authed/_nav': {
+      id: '/(app)/_authed/_nav'
+      path: ''
+      fullPath: ''
+      preLoaderRoute: typeof appAuthedNavRouteImport
+      parentRoute: typeof appAuthedRoute
+    }
+    '/(app)/_authed/_nav/': {
+      id: '/(app)/_authed/_nav/'
+      path: '/'
+      fullPath: '/'
+      preLoaderRoute: typeof appAuthedNavIndexRouteImport
+      parentRoute: typeof appAuthedNavRoute
+    }
+    '/(app)/_authed/_nav/leagues': {
+      id: '/(app)/_authed/_nav/leagues'
+      path: '/leagues'
+      fullPath: '/leagues'
+      preLoaderRoute: typeof appAuthedNavLeaguesRouteImport
+      parentRoute: typeof appAuthedNavRoute
+    }
+    '/(app)/_authed/_nav/account': {
+      id: '/(app)/_authed/_nav/account'
+      path: '/account'
+      fullPath: '/account'
+      preLoaderRoute: typeof appAuthedNavAccountRouteImport
+      parentRoute: typeof appAuthedNavRoute
+    }
   }
 }
 
-interface AuthedRouteChildren {
-  AuthedAccountRoute: typeof AuthedAccountRoute
-  AuthedLeaguesRoute: typeof AuthedLeaguesRoute
-  AuthedIndexRoute: typeof AuthedIndexRoute
+interface appAuthedNavRouteChildren {
+  appAuthedNavAccountRoute: typeof appAuthedNavAccountRoute
+  appAuthedNavLeaguesRoute: typeof appAuthedNavLeaguesRoute
+  appAuthedNavIndexRoute: typeof appAuthedNavIndexRoute
 }
 
-const AuthedRouteChildren: AuthedRouteChildren = {
-  AuthedAccountRoute: AuthedAccountRoute,
-  AuthedLeaguesRoute: AuthedLeaguesRoute,
-  AuthedIndexRoute: AuthedIndexRoute,
+const appAuthedNavRouteChildren: appAuthedNavRouteChildren = {
+  appAuthedNavAccountRoute: appAuthedNavAccountRoute,
+  appAuthedNavLeaguesRoute: appAuthedNavLeaguesRoute,
+  appAuthedNavIndexRoute: appAuthedNavIndexRoute,
 }
 
-const AuthedRouteWithChildren =
-  AuthedRoute._addFileChildren(AuthedRouteChildren)
+const appAuthedNavRouteWithChildren = appAuthedNavRoute._addFileChildren(
+  appAuthedNavRouteChildren,
+)
+
+interface appAuthedRouteChildren {
+  appAuthedNavRoute: typeof appAuthedNavRouteWithChildren
+}
+
+const appAuthedRouteChildren: appAuthedRouteChildren = {
+  appAuthedNavRoute: appAuthedNavRouteWithChildren,
+}
+
+const appAuthedRouteWithChildren = appAuthedRoute._addFileChildren(
+  appAuthedRouteChildren,
+)
 
 const rootRouteChildren: RootRouteChildren = {
-  AuthedRoute: AuthedRouteWithChildren,
-  LoginRoute: LoginRoute,
-  LogoutRoute: LogoutRoute,
-  SignupRoute: SignupRoute,
+  appAuthedRoute: appAuthedRouteWithChildren,
+  authLoginRoute: authLoginRoute,
+  authLogoutRoute: authLogoutRoute,
+  authSignupRoute: authSignupRoute,
   ApiAuthSplatRoute: ApiAuthSplatRoute,
 }
 export const routeTree = rootRouteImport

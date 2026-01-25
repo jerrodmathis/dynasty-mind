@@ -34,7 +34,7 @@ export const loginFn = createServerFn({ method: "POST" })
     });
   });
 
-export const Route = createFileRoute("/login")({
+export const Route = createFileRoute("/(auth)/login")({
   component: Login,
 });
 

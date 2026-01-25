@@ -9,7 +9,7 @@ export const logoutFn = createServerFn().handler(async () => {
   throw redirect({ href: "/" });
 });
 
-export const Route = createFileRoute("/logout")({
+export const Route = createFileRoute("/(auth)/logout")({
   preload: false,
   loader: () => logoutFn(),
 });

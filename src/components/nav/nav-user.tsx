@@ -16,10 +16,11 @@ import {
   useSidebar,
 } from "@/components/ui/sidebar";
 import { useServerFn } from "@tanstack/react-start";
-import { logoutFn } from "@/routes/logout";
+import { logoutFn } from "@/routes/(auth)/logout";
 import { User } from "@/lib/auth-client";
 import { useSuspenseQuery } from "@tanstack/react-query";
-import { sleeperUserQueryOptions } from "@/utils/sleeper";
+import { getSleeperAvatarUrl, sleeperUserQueryOptions } from "@/utils/sleeper";
+import { Link } from "@tanstack/react-router";
 
 function getInitials(name: string): string {
   const parts = name.trim().split(/\s+/);
@@ -41,8 +42,6 @@ export function NavUser({ user }: { user: User }) {
     sleeperUserQueryOptions(user.sleeperUserId),
   );
 
-  const avatarUrl = `https://sleepercdn.com/avatars/${sleeperUser.avatar}`;
-
   return (
     <SidebarMenu>
       <SidebarMenuItem>
@@ -53,7 +52,10 @@ export function NavUser({ user }: { user: User }) {
               className="data-[state=open]:bg-sidebar-accent data-[state=open]:text-sidebar-accent-foreground"
             >
               <Avatar className="h-8 w-8 rounded-lg">
-                <AvatarImage src={avatarUrl} alt={user.name} />
+                <AvatarImage
+                  src={getSleeperAvatarUrl(sleeperUser.avatar)}
+                  alt={user.name}
+                />
                 <AvatarFallback className="rounded-lg">
                   {getInitials(user.name)}
                 </AvatarFallback>
@@ -74,7 +76,10 @@ export function NavUser({ user }: { user: User }) {
             <DropdownMenuLabel className="p-0 font-normal">
               <div className="flex items-center gap-2 px-1 py-1.5 text-left text-sm">
                 <Avatar className="h-8 w-8 rounded-lg">
-                  <AvatarImage src={avatarUrl} alt={user.name} />
+                  <AvatarImage
+                    src={getSleeperAvatarUrl(sleeperUser.avatar)}
+                    alt={user.name}
+                  />
                   <AvatarFallback className="rounded-lg">
                     {getInitials(user.name)}
                   </AvatarFallback>
@@ -89,10 +94,12 @@ export function NavUser({ user }: { user: User }) {
             </DropdownMenuLabel>
             <DropdownMenuSeparator />
             <DropdownMenuGroup>
-              <DropdownMenuItem>
-                <BadgeCheck />
-                Account
-              </DropdownMenuItem>
+              <Link to="/account">
+                <DropdownMenuItem>
+                  <BadgeCheck />
+                  Account
+                </DropdownMenuItem>
+              </Link>
             </DropdownMenuGroup>
             <DropdownMenuSeparator />
             <DropdownMenuItem onClick={() => logout()}>

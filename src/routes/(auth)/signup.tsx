@@ -70,7 +70,7 @@ export const signupFn = createServerFn({ method: "POST" })
     });
   });
 
-export const Route = createFileRoute("/signup")({
+export const Route = createFileRoute("/(auth)/signup")({
   component: Signup,
 });
 
