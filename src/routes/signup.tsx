@@ -23,6 +23,7 @@ import z from "zod";
 import { createServerFn } from "@tanstack/react-start";
 import { auth } from "@/lib/auth";
 import { fetchSleeperUser } from "@/utils/sleeper";
+import DynastyMindPng from "public/dynasty-mind.png";
 
 const signupSchema = z
   .object({
@@ -75,14 +76,8 @@ export const Route = createFileRoute("/signup")({
 
 function Signup() {
   return (
-    <div className="bg-muted flex min-h-svh flex-col items-center justify-center gap-6 p-6 md:p-10">
-      <div className="flex w-full max-w-sm flex-col gap-6">
-        <a href="#" className="flex items-center gap-2 self-center font-medium">
-          <div className="bg-primary text-primary-foreground flex size-6 items-center justify-center rounded-md">
-            <Trophy className="size-4" />
-          </div>
-          DynastyMind
-        </a>
+    <div className="bg-muted flex min-h-svh flex-col items-center justify-center p-6 md:p-10">
+      <div className="w-full max-w-sm md:max-w-4xl">
         <SignupForm />
       </div>
     </div>
@@ -124,21 +119,29 @@ function SignupForm({ className, ...props }: React.ComponentProps<"div">) {
 
   return (
     <div className={cn("flex flex-col gap-6", className)} {...props}>
-      <Card>
-        <CardHeader className="text-center">
-          <CardTitle className="text-xl">Create your account</CardTitle>
-          <CardDescription>
-            Enter your email below to create your account
-          </CardDescription>
-        </CardHeader>
-        <CardContent>
+      <Card className="overflow-hidden p-0">
+        <CardContent className="grid p-0 md:grid-cols-2">
+          <div className="flex items-center justify-center ">
+            <img
+              src={DynastyMindPng}
+              alt="DynastyMind"
+              className="inset-0 w-full object-cover"
+            />
+          </div>
           <form
+            className="p-6 md:p-8"
             onSubmit={(e) => {
               e.preventDefault();
               form.handleSubmit();
             }}
           >
             <FieldGroup>
+              <div className="flex flex-col items-center gap-2 text-center">
+                <h1 className="text-2xl font-bold">Welcome back</h1>
+                <p className="text-muted-foreground text-balance">
+                  Signup for a DynastyMind account
+                </p>
+              </div>
               <form.Field
                 name="name"
                 children={(field) => {
