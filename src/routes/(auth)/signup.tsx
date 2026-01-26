@@ -1,14 +1,7 @@
 import { createFileRoute, useRouter } from "@tanstack/react-router";
 import { cn } from "@/lib/utils";
-import { Trophy } from "lucide-react";
 import { Button } from "@/components/ui/button";
-import {
-  Card,
-  CardContent,
-  CardDescription,
-  CardHeader,
-  CardTitle,
-} from "@/components/ui/card";
+import { Card, CardContent } from "@/components/ui/card";
 import {
   Field,
   FieldDescription,
@@ -22,7 +15,7 @@ import { useForm } from "@tanstack/react-form";
 import z from "zod";
 import { createServerFn } from "@tanstack/react-start";
 import { auth } from "@/lib/auth";
-import { fetchSleeperUser } from "@/utils/sleeper";
+import { fetchUser } from "@/utils/sleeper";
 import DynastyMindPng from "public/dynasty-mind.png";
 
 const signupSchema = z
@@ -57,7 +50,7 @@ export const signupFn = createServerFn({ method: "POST" })
   .inputValidator(signupSchema)
   .handler(async ({ data }) => {
     const { name, sleeperUsername, email, password } = data;
-    const sleeperUser = await fetchSleeperUser({ data: sleeperUsername });
+    const sleeperUser = await fetchUser({ data: sleeperUsername });
 
     return await auth.api.signUpEmail({
       body: {

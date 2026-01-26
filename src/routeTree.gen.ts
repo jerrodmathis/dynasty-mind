@@ -18,6 +18,7 @@ import { Route as appAuthedNavRouteImport } from './routes/(app)/_authed/_nav'
 import { Route as appAuthedNavIndexRouteImport } from './routes/(app)/_authed/_nav/index'
 import { Route as appAuthedNavLeaguesRouteImport } from './routes/(app)/_authed/_nav/leagues'
 import { Route as appAuthedNavAccountRouteImport } from './routes/(app)/_authed/_nav/account'
+import { Route as appAuthedNavLeaguesLeagueIdRouteImport } from './routes/(app)/_authed/_nav/leagues_.$leagueId'
 
 const authSignupRoute = authSignupRouteImport.update({
   id: '/(auth)/signup',
@@ -62,6 +63,12 @@ const appAuthedNavAccountRoute = appAuthedNavAccountRouteImport.update({
   path: '/account',
   getParentRoute: () => appAuthedNavRoute,
 } as any)
+const appAuthedNavLeaguesLeagueIdRoute =
+  appAuthedNavLeaguesLeagueIdRouteImport.update({
+    id: '/leagues_/$leagueId',
+    path: '/leagues/$leagueId',
+    getParentRoute: () => appAuthedNavRoute,
+  } as any)
 
 export interface FileRoutesByFullPath {
   '/login': typeof authLoginRoute
@@ -71,6 +78,7 @@ export interface FileRoutesByFullPath {
   '/account': typeof appAuthedNavAccountRoute
   '/leagues': typeof appAuthedNavLeaguesRoute
   '/': typeof appAuthedNavIndexRoute
+  '/leagues/$leagueId': typeof appAuthedNavLeaguesLeagueIdRoute
 }
 export interface FileRoutesByTo {
   '/login': typeof authLoginRoute
@@ -80,6 +88,7 @@ export interface FileRoutesByTo {
   '/account': typeof appAuthedNavAccountRoute
   '/leagues': typeof appAuthedNavLeaguesRoute
   '/': typeof appAuthedNavIndexRoute
+  '/leagues/$leagueId': typeof appAuthedNavLeaguesLeagueIdRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
@@ -92,6 +101,7 @@ export interface FileRoutesById {
   '/(app)/_authed/_nav/account': typeof appAuthedNavAccountRoute
   '/(app)/_authed/_nav/leagues': typeof appAuthedNavLeaguesRoute
   '/(app)/_authed/_nav/': typeof appAuthedNavIndexRoute
+  '/(app)/_authed/_nav/leagues_/$leagueId': typeof appAuthedNavLeaguesLeagueIdRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
@@ -103,6 +113,7 @@ export interface FileRouteTypes {
     | '/account'
     | '/leagues'
     | '/'
+    | '/leagues/$leagueId'
   fileRoutesByTo: FileRoutesByTo
   to:
     | '/login'
@@ -112,6 +123,7 @@ export interface FileRouteTypes {
     | '/account'
     | '/leagues'
     | '/'
+    | '/leagues/$leagueId'
   id:
     | '__root__'
     | '/(app)/_authed'
@@ -123,6 +135,7 @@ export interface FileRouteTypes {
     | '/(app)/_authed/_nav/account'
     | '/(app)/_authed/_nav/leagues'
     | '/(app)/_authed/_nav/'
+    | '/(app)/_authed/_nav/leagues_/$leagueId'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
@@ -198,6 +211,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof appAuthedNavAccountRouteImport
       parentRoute: typeof appAuthedNavRoute
     }
+    '/(app)/_authed/_nav/leagues_/$leagueId': {
+      id: '/(app)/_authed/_nav/leagues_/$leagueId'
+      path: '/leagues/$leagueId'
+      fullPath: '/leagues/$leagueId'
+      preLoaderRoute: typeof appAuthedNavLeaguesLeagueIdRouteImport
+      parentRoute: typeof appAuthedNavRoute
+    }
   }
 }
 
@@ -205,12 +225,14 @@ interface appAuthedNavRouteChildren {
   appAuthedNavAccountRoute: typeof appAuthedNavAccountRoute
   appAuthedNavLeaguesRoute: typeof appAuthedNavLeaguesRoute
   appAuthedNavIndexRoute: typeof appAuthedNavIndexRoute
+  appAuthedNavLeaguesLeagueIdRoute: typeof appAuthedNavLeaguesLeagueIdRoute
 }
 
 const appAuthedNavRouteChildren: appAuthedNavRouteChildren = {
   appAuthedNavAccountRoute: appAuthedNavAccountRoute,
   appAuthedNavLeaguesRoute: appAuthedNavLeaguesRoute,
   appAuthedNavIndexRoute: appAuthedNavIndexRoute,
+  appAuthedNavLeaguesLeagueIdRoute: appAuthedNavLeaguesLeagueIdRoute,
 }
 
 const appAuthedNavRouteWithChildren = appAuthedNavRoute._addFileChildren(

@@ -15,7 +15,7 @@ export function Sidenav({
   ...props
 }: React.ComponentProps<typeof Sidebar> & { user: User }) {
   return (
-    <Sidebar variant="floating" collapsible="icon" {...props}>
+    <Sidebar variant="inset" collapsible="icon" {...props}>
       <SidebarContent>
         <NavMain />
       </SidebarContent>
